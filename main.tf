@@ -70,14 +70,15 @@ module "cloud" {
 module "edgelocation" {
   source = "./modules/edgelocation"
 
-  name            = local.generated_name
-  cluster_id      = var.cluster_id
-  organization_id = var.organization_id
-  description     = var.description
-  control_plane   = var.control_plane
-  liqo            = var.liqo
-  networking      = var.networking
-  addons          = var.addons
+  name               = local.generated_name
+  cluster_id         = var.cluster_id
+  organization_id    = var.organization_id
+  description        = var.description
+  control_plane      = var.control_plane
+  control_plane_mode = var.control_plane_mode
+  liqo               = var.liqo
+  networking         = var.networking
+  addons             = var.addons
 
   edge_configurations             = var.edge_configurations
   default_edge_configuration_name = var.default_edge_configuration_name

@@ -4,7 +4,7 @@ terraform {
   required_providers {
     castai = {
       source  = "castai/castai"
-      version = ">= 9.23.0"
+      version = ">= 9.24.0"
     }
     null = {
       source  = "hashicorp/null"

@@ -28,7 +28,7 @@ resource "castai_edge_location" "this" {
   organization_id    = var.organization_id
   description        = var.description != null ? var.description : local.default_description
   control_plane      = var.control_plane
-  control_plane_mode = "SHARED"
+  control_plane_mode = var.control_plane_mode
   networking         = var.networking
   liqo               = var.liqo
   addons             = var.addons
