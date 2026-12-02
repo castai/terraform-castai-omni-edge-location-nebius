@@ -137,6 +137,18 @@ variable "edge_configurations" {
   default = {}
 }
 
+variable "control_plane_mode" {
+  description = "Control plane mode: SHARED, DEDICATED, or NATIVE. NATIVE uses omni-connect and requires no omni-agent control plane."
+  type        = string
+  default     = "SHARED"
+  nullable    = false
+
+  validation {
+    condition     = contains(["SHARED", "DEDICATED", "NATIVE"], var.control_plane_mode)
+    error_message = "control_plane_mode must be SHARED, DEDICATED, or NATIVE."
+  }
+}
+
 variable "addons" {
   description = <<-EOT
     Optional addons to install on the edge cluster. Defaults to null (provider installs nvidia-gpu-operator by default).

@@ -100,6 +100,18 @@ variable "tags" {
   default     = {}
 }
 
+variable "control_plane_mode" {
+  description = "Control plane mode for the edge location: SHARED, DEDICATED, or NATIVE. NATIVE uses omni-connect installed on an existing cluster instead of nested EdgeCluster/k0s/Liqo."
+  type        = string
+  default     = "SHARED"
+  nullable    = false
+
+  validation {
+    condition     = contains(["SHARED", "DEDICATED", "NATIVE"], var.control_plane_mode)
+    error_message = "control_plane_mode must be SHARED, DEDICATED, or NATIVE."
+  }
+}
+
 variable "control_plane" {
   description = <<-EOT
     Edge location control plane configuration.
