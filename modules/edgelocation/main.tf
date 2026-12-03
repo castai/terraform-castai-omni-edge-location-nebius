@@ -33,7 +33,7 @@ resource "castai_edge_location" "this" {
   liqo               = var.liqo
   addons             = var.addons
 
-  zones = [local.zone]
+  zones = var.control_plane_mode == "NATIVE" ? null : [local.zone]
 
   # Nebius cloud provider configuration (castai provider >= 9.6.3 schema).
   # CAST AI impersonates the service account referenced by service_account_id;

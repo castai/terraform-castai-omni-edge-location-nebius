@@ -137,7 +137,7 @@ runnable versions of the split usage.
 
 `control_plane_mode` accepts `SHARED` (the default), `DEDICATED`, or `NATIVE`. Use `NATIVE` only on a cluster where `omni-connect`, rather than `omni-agent`, is installed and the cluster is registered as NATIVE.
 
-With NATIVE, omni-connect handles joining external machines through `OmninetJoinRequests`; `control_plane`, `networking`, `liqo`, and `addons` settings for an EdgeCluster are not applicable. Keep Nebius service-account impersonation, WIF credentials, VPC, subnet, security group, and other provider inputs unchanged. This mode still requires Cloud NAT or outbound internet access for download/bootstrap.
+With NATIVE, omni-connect handles joining external machines through `OmninetJoinRequests`; `control_plane`, `networking`, `liqo`, and `addons` settings for an EdgeCluster are not applicable. Zones are discovered automatically by CAST AI. Keep Nebius service-account impersonation, WIF credentials, VPC, subnet, security group, and other provider inputs unchanged. This mode still requires Cloud NAT or outbound internet access for download/bootstrap.
 
 See [`examples/native`](./examples/native). The root module propagates the selected mode to `modules/edgelocation`. For split ownership, set it on the location submodule, not `modules/cloud`. Requires CAST AI provider `>= 9.24.0`. The example validates configuration but does not provision a VM.
 
